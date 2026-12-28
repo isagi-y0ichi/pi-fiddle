@@ -1,0 +1,35 @@
+/* Controls added beside fiddle.module.css; the doubled class outweighs its .paint. */
+
+.paint.paint[data-dropper] {
+	grid-template-columns: 3.4rem 20px minmax(0, 1fr) 3rem auto;
+}
+
+/* In a gradient stop the label and opacity give up room for the dropper. */
+.paint.paint[data-dropper][data-compact] {
+	grid-template-columns: 2.6rem 20px minmax(0, 1fr) 2.4rem auto;
+}
+
+.pad {
+	display: grid;
+	grid-template-columns: repeat(3, 24px);
+	gap: 2px;
+	min-inline-size: 0;
+	margin: 0 0 0 3.4rem;
+	padding: 0;
+	border: 0;
+}
+
+.pad button[aria-pressed="true"],
+.toggle.toggle[aria-pressed="true"] {
+	color: var(--semantic-color-text-on-primary-fill);
+	background: var(--semantic-color-background-fill-primary);
+}
+
+.thumb {
+	inline-size: 40px;
+	block-size: 40px;
+	background-position: center;
+	background-size: cover;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+}

@@ -1,0 +1,613 @@
+/* The panel stays small and quiet: the page under it is what one looks at. Elanor's tokens only. */
+
+.panel {
+	position: fixed;
+	z-index: 2147483001;
+	display: flex;
+	flex-direction: column;
+	inline-size: 19rem;
+	max-block-size: calc(100dvh - 5rem);
+	overflow: hidden;
+	color: var(--semantic-color-text-primary);
+	font-size: 12px;
+	line-height: 1.4;
+	letter-spacing: normal;
+	background: var(--semantic-color-background-canvas);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-large);
+	box-shadow: 0 8px 28px var(--semantic-color-background-backdrop);
+}
+
+.panel[data-docked] {
+	inset-block: 0;
+	inset-inline-end: 0;
+	max-block-size: none;
+	border-block: 0;
+	border-inline-end: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.panel :is(button, input, select, textarea) {
+	min-inline-size: 0;
+	padding: 3px 6px;
+	color: inherit;
+	font: inherit;
+	background: var(--semantic-color-background-fill-secondary);
+	border: 1px solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.panel button {
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.panel button:hover {
+	background: var(--semantic-color-background-fill-secondary-hover);
+}
+
+.panel button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.panel :is(button, input, select, textarea):focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+.panel small {
+	color: var(--semantic-color-text-secondary);
+	font-size: 11px;
+}
+
+.outline {
+	position: fixed;
+	z-index: 2147483000;
+	outline: 1.5px solid var(--semantic-color-border-information);
+	pointer-events: none;
+}
+
+.outline[data-look="same"] {
+	outline: 1px dashed var(--semantic-color-border-information);
+	opacity: 0.45;
+}
+
+.outline[data-look="drop"] {
+	background: var(--semantic-color-background-fill-ghost-information-active);
+}
+
+.outline span {
+	position: absolute;
+	inset-block-end: 100%;
+	inset-inline-start: 0;
+	padding: 1px 5px;
+	color: var(--semantic-color-text-on-primary-fill);
+	font-size: 11px;
+	white-space: nowrap;
+	background: var(--semantic-color-background-fill-primary);
+}
+
+.outline span[data-low] {
+	inset-block: 0 auto;
+}
+
+.edge {
+	position: fixed;
+	z-index: 2147483000;
+	inline-size: 8px;
+	block-size: 8px;
+	background: var(--semantic-color-background-canvas);
+	border: 1.5px solid var(--semantic-color-border-information);
+	border-radius: 2px;
+	touch-action: none;
+}
+
+/* The whole side can be pulled; the outline under it is its look. */
+.side {
+	position: fixed;
+	z-index: 2147483000;
+	cursor: ns-resize;
+	touch-action: none;
+}
+
+.side[data-across] {
+	cursor: ew-resize;
+}
+
+.dot {
+	position: fixed;
+	z-index: 2147483000;
+	inline-size: 9px;
+	block-size: 9px;
+	margin: -4.5px;
+	background: var(--semantic-color-background-canvas);
+	border: 1.5px solid var(--semantic-color-border-information);
+	border-radius: 50%;
+	cursor: pointer;
+	touch-action: none;
+}
+
+/* A thumb-sized place around a small mark. */
+:is(.dot, .pill, .edge)::after {
+	position: absolute;
+	inset: -5px;
+	content: "";
+}
+
+.dot:hover,
+.pill:hover {
+	background: var(--semantic-color-border-information);
+}
+
+.pill {
+	position: fixed;
+	z-index: 2147483000;
+	inline-size: 18px;
+	block-size: 4px;
+	margin: -2px -9px;
+	background: var(--semantic-color-text-information);
+	border-radius: 2px;
+	opacity: 0.75;
+	cursor: ns-resize;
+	touch-action: none;
+}
+
+.pill[data-across] {
+	inline-size: 4px;
+	block-size: 18px;
+	margin: -9px -2px;
+	cursor: ew-resize;
+}
+
+.pill[data-gap] {
+	background: var(--semantic-color-text-negative);
+}
+
+.band {
+	position: fixed;
+	z-index: 2147482999;
+	background: var(--semantic-color-text-information);
+	opacity: 0.18;
+	pointer-events: none;
+}
+
+.band[data-gap] {
+	background: var(--semantic-color-text-negative);
+}
+
+.turn {
+	position: fixed;
+	z-index: 2147482999;
+	inline-size: 18px;
+	block-size: 18px;
+	cursor: grab;
+	touch-action: none;
+}
+
+.badge {
+	position: fixed;
+	z-index: 2147483002;
+	padding: 2px 6px;
+	color: var(--semantic-color-text-on-primary-fill);
+	font-size: 11px;
+	white-space: nowrap;
+	background: var(--semantic-color-background-fill-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	pointer-events: none;
+}
+
+.area {
+	position: fixed;
+	z-index: 2147483000;
+	background: var(--semantic-color-background-fill-ghost-information-active);
+	outline: 1px solid var(--semantic-color-border-information);
+	pointer-events: none;
+}
+
+.guide {
+	position: fixed;
+	z-index: 2147483001;
+	background: var(--semantic-color-text-negative);
+	pointer-events: none;
+}
+
+.dots {
+	position: fixed;
+	z-index: 2147482998;
+	background-image:
+		linear-gradient(to right, var(--semantic-color-text-information) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--semantic-color-text-information) 1px, transparent 1px);
+	opacity: 0.12;
+	pointer-events: none;
+}
+
+.measure {
+	position: fixed;
+	z-index: 2147483001;
+	background: var(--semantic-color-text-negative);
+	pointer-events: none;
+}
+
+.measure span {
+	position: absolute;
+	inset-block-start: 4px;
+	inset-inline-start: 50%;
+	padding: 0 4px;
+	color: var(--semantic-color-background-canvas);
+	font-size: 11px;
+	background: var(--semantic-color-text-negative);
+	border-radius: 2px;
+	translate: -50%;
+}
+
+.measure:not([data-across]) span {
+	inset-block-start: 50%;
+	inset-inline-start: 4px;
+	translate: 0 -50%;
+}
+
+.menu {
+	position: fixed;
+	z-index: 2147483002;
+	display: grid;
+	inline-size: 13.5rem;
+	padding: 4px;
+	color: var(--semantic-color-text-primary);
+	font-size: 12px;
+	background: var(--semantic-color-background-canvas);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	box-shadow: 0 8px 28px var(--semantic-color-background-backdrop);
+}
+
+.menu button {
+	display: flex;
+	justify-content: space-between;
+	padding: 4px 8px;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	background: none;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	cursor: pointer;
+}
+
+.menu button:is(:hover, :focus-visible) {
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.menu kbd {
+	color: var(--semantic-color-text-secondary);
+	font: inherit;
+}
+
+.menu hr {
+	inline-size: 100%;
+	margin: 4px 0;
+	border: 0;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.head {
+	display: flex;
+	gap: 6px;
+	padding: 8px;
+	cursor: grab;
+	touch-action: none;
+}
+
+.panel[data-docked] .head {
+	cursor: default;
+}
+
+.seg {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	display: flex;
+	flex: 1;
+	gap: 2px;
+}
+
+.head .seg button {
+	flex: none;
+}
+
+.seg button {
+	flex: 1;
+	text-align: center;
+}
+
+.panel :is(.seg button[aria-pressed="true"], .primary) {
+	color: var(--semantic-color-text-on-primary-fill);
+	background: var(--semantic-color-background-fill-primary);
+}
+
+.panel .primary:hover {
+	background: var(--semantic-color-background-fill-primary-hover);
+}
+
+.tabs {
+	padding: 0 8px 8px;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+
+.body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 8px;
+	min-block-size: 6rem;
+	padding: 10px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.body > * {
+	flex: none;
+}
+
+.panel textarea {
+	resize: vertical;
+}
+
+.name {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 4px;
+	font-weight: 600;
+}
+
+.name small {
+	grid-column: 1 / -1;
+	font-weight: 400;
+}
+
+.panel select[data-changed] {
+	color: var(--semantic-color-text-information);
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	grid-column: 1 / -1;
+	gap: 4px;
+	align-items: center;
+}
+
+.row > :is(b, input, select, label) {
+	flex: 1;
+}
+
+.section {
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.section summary,
+.changes summary {
+	padding-block: 6px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.section summary[data-changed] {
+	color: var(--semantic-color-text-information);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 6px 10px;
+	padding-block-end: 6px;
+}
+
+.field {
+	position: relative;
+	display: grid;
+	grid-template-columns: 3.4rem minmax(0, 1fr);
+	align-items: center;
+}
+
+.line {
+	display: grid;
+	grid-template-columns: 3.4rem minmax(0, 1fr);
+	grid-column: 1 / -1;
+	align-items: center;
+}
+
+:is(.field, .line, .paint) > span:first-child {
+	color: var(--semantic-color-text-secondary);
+	user-select: none;
+}
+
+:is(.field, .line, .paint)[data-changed] > span:first-child {
+	color: var(--semantic-color-text-information);
+	font-weight: 600;
+}
+
+.panel [aria-invalid] {
+	border-color: var(--semantic-color-border-negative);
+}
+
+/* The token's name, under its field only while the field has the focus or the pointer. */
+.field em {
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline-end: 0;
+	z-index: 1;
+	padding-inline: 4px;
+	color: var(--semantic-color-text-information);
+	font-size: 10px;
+	font-style: normal;
+	white-space: nowrap;
+	background: var(--semantic-color-background-canvas);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.field:is(:hover, :focus-within) em {
+	opacity: 1;
+}
+
+.scrub {
+	cursor: ew-resize;
+	touch-action: none;
+}
+
+.panel .each {
+	grid-column: 1 / -1;
+	justify-self: end;
+	padding-block: 0;
+	color: var(--semantic-color-text-secondary);
+	font-size: 11px;
+	background: none;
+}
+
+.paint {
+	display: grid;
+	grid-template-columns: 3.4rem 20px minmax(0, 1fr) 3rem;
+	grid-column: 1 / -1;
+	gap: 6px;
+	align-items: center;
+}
+
+/* The color itself is the span's `currentcolor`; the native picker lies over it, unseen. */
+.swatch {
+	position: relative;
+	block-size: 20px;
+	overflow: hidden;
+	background: currentcolor;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: 50%;
+}
+
+.panel .swatch input {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.stop {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 3rem auto;
+	grid-column: 1 / -1;
+	gap: 4px;
+}
+
+.stop .paint {
+	grid-template-columns: 2.8rem 20px minmax(0, 1fr) 2.6rem;
+	grid-column: auto;
+	gap: 4px;
+}
+
+.shadow {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-column: 1 / -1;
+	gap: 6px;
+	padding-inline-start: 6px;
+	border-inline-start: 2px solid var(--semantic-color-border-secondary);
+}
+
+.shadow label > :is(span, input:not([type="checkbox"])) {
+	display: block;
+	inline-size: 100%;
+}
+
+.shadow label > span {
+	color: var(--semantic-color-text-secondary);
+	font-size: 11px;
+}
+
+.tree,
+.tree ul,
+.changes ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.layer {
+	display: flex;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.panel .layer button {
+	overflow: hidden;
+	text-align: start;
+	text-overflow: ellipsis;
+	background: none;
+}
+
+.panel .layer button:last-child {
+	flex: 1;
+}
+
+.layer:hover {
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.layer[data-picked] {
+	background: var(--semantic-color-background-fill-secondary-information);
+}
+
+.hint {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+}
+
+.sent {
+	display: grid;
+	gap: 4px;
+	padding-block-end: 8px;
+	overflow-wrap: anywhere;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+
+.changes {
+	flex-shrink: 0;
+	max-block-size: 9rem;
+	padding: 2px 10px 6px;
+	overflow-y: auto;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.changes li {
+	display: flex;
+	gap: 6px;
+	align-items: start;
+	justify-content: space-between;
+	overflow-wrap: anywhere;
+}
+
+.changes li[data-sent] {
+	color: var(--semantic-color-text-secondary);
+}
+
+.panel .changes button {
+	padding: 0 4px;
+	background: none;
+}
+
+.foot {
+	display: flex;
+	gap: 4px;
+	padding: 8px;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.foot .primary {
+	margin-inline-start: auto;
+}
+
+.said {
+	padding: 6px 10px;
+	color: var(--semantic-color-text-information);
+}

@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "isagi.fiddle",
+	"version": "0.1.0",
+	"title": "pi-fiddle",
+	"description": "Design your Pi Roam plugins on the page, then hand the agent the exact changes",
+	"icon": "draw",
+	"requires": ["pi.chrome", "pi.transcript"]
+}
