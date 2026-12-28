@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 26
+          node-version: ^26.15.1 # what Pi Roam needs; the runner may have an older 26
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run check
